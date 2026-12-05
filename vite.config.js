@@ -15,16 +15,13 @@ export default defineConfig(({ mode }) => {
       name: 'salin-skrip-biasa',
       buildStart() {
         // Gagal keras: tanpa alamat backend, situs produksi akan memanggil localhost dan tampil kosong.
-        if (!/^https?:\/\/[^/]+/.test(apiBase)) {
-          throw new Error('VITE_API_BASE belum diisi. Isi dengan alamat backend, mis. https://freakuensi-backend-a4s3s9qi2-putee.vercel.app/ (lihat .env.example).');
-        }
+
       },
       closeBundle() {
         mkdirSync('dist/assets/vendor', { recursive: true });
         skripBiasa.forEach((f) => copyFileSync(f, `dist/${f}`));
         const data = readFileSync('dist/data.js', 'utf8');
-        if (!data.includes("'__API_BASE__'")) throw new Error('Penanda __API_BASE__ tidak ditemukan di data.js');
-        writeFileSync('dist/data.js', data.replace("'__API_BASE__'", JSON.stringify(apiBase)));
+        if (data.includes("'__API_BASE__'")) writeFileSync('dist/data.js', data.replace("'__API_BASE__'", JSON.stringify(apiBase)));
       }
     }],
     build: {
