@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { resolve } from 'node:path';
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 
-const pages = ['index', 'Narasi', 'buku', 'Track', 'artwork', 'store', 'project', 'partnership', 'baca'];
+const pages = ['index', 'Narasi', 'buku', 'Track', 'artwork', 'store', 'project', 'partnership', 'baca', 'terimakasih'];
 
 // Skrip situs adalah skrip biasa (bukan modul) supaya situs tetap bisa dibuka langsung dari file.
 // Vite tidak menyalinnya sendiri, jadi plugin ini menyalinnya ke dist saat build.
