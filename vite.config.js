@@ -9,14 +9,14 @@ const pages = ['index', 'Narasi', 'buku', 'Track', 'artwork', 'store', 'project'
 const skripBiasa = ['data.js', 'script.js', 'baca.js', 'store.js', 'assets/vendor/epub.min.js', 'assets/vendor/jszip.min.js'];
 
 export default defineConfig(({ mode }) => {
-  const apiBase = (loadEnv(mode, process.cwd(), 'VITE_').VITE_API_BASE || '').replace(/\/+$/, '');
+  const apiBase = (loadEnv(mode, process.cwd(), 'VITE_').VITE_API_BASE || 'https://freakuensi-backend-a4s3s9qi2-putee.vercel.app').replace(/\/+$/, '');
   return {
     plugins: [{
       name: 'salin-skrip-biasa',
       buildStart() {
         // Gagal keras: tanpa alamat backend, situs produksi akan memanggil localhost dan tampil kosong.
         if (!/^https?:\/\/[^/]+/.test(apiBase)) {
-          throw new Error('VITE_API_BASE belum diisi. Isi dengan alamat backend, mis. https://freakuensidb.vercel.app (lihat .env.example).');
+          throw new Error('VITE_API_BASE belum diisi. Isi dengan alamat backend, mis. https://freakuensi-backend-a4s3s9qi2-putee.vercel.app/ (lihat .env.example).');
         }
       },
       closeBundle() {

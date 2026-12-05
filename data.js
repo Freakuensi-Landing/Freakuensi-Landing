@@ -13,7 +13,7 @@
    ========================================================== */
 (function () {
   var API_BASE = '__API_BASE__';          // diganti saat build
-  if (API_BASE.indexOf('__') === 0) API_BASE = 'http://localhost:4000';
+  if (API_BASE.indexOf('__') === 0) API_BASE = 'https://freakuensi-backend-a4s3s9qi2-putee.vercel.app';
   var BATAS_TUNGGU_MS = 1800;             // lama menunggu backend sebelum memakai salinan lokal
 
   window.FREAKUENSI_API_BASE = API_BASE; // dipakai script.js untuk gambar, berkas EPUB, dan API pembaca/store
