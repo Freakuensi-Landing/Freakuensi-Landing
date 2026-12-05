@@ -9,7 +9,7 @@ const pages = ['index', 'Narasi', 'buku', 'Track', 'artwork', 'store', 'project'
 const skripBiasa = ['data.js', 'script.js', 'baca.js', 'store.js', 'assets/vendor/epub.min.js', 'assets/vendor/jszip.min.js'];
 
 export default defineConfig(({ mode }) => {
-  const apiBase = (loadEnv(mode, process.cwd(), 'VITE_').VITE_API_BASE || 'https://freakuensi-backend-a4s3s9qi2-putee.vercel.app').replace(/\/+$/, '');
+  const apiBase = (loadEnv(mode, process.cwd(), 'VITE_').VITE_API_BASE || 'https://freakuensi-backend.vercel.app').replace(/\/+$/, '');
   return {
     plugins: [{
       name: 'salin-skrip-biasa',

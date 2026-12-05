@@ -12,7 +12,7 @@
    Saat `npm run dev` otomatis http://localhost:4000.
    ========================================================== */
 (function () {
-  var API_BASE = 'https://freakuensi-backend-a4s3s9qi2-putee.vercel.app';
+  var API_BASE = 'https://freakuensi-backend.vercel.app';
   var BATAS_TUNGGU_MS = 1800;             // lama menunggu backend sebelum memakai salinan lokal
 
   window.FREAKUENSI_API_BASE = API_BASE; // dipakai script.js untuk gambar, berkas EPUB, dan API pembaca/store
