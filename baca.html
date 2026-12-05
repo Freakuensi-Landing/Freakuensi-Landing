@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#125a62" />
+  <meta name="description" content="Baca buku langsung di Freakuensi." />
+  <title>Baca — Freakuensi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="baca">
+<main id="main">
+  <div class="wrap baca-wrap">
+    <div class="baca-bar">
+      <a class="btn small" id="baca-kembali" href="buku.html" aria-label="Kembali ke katalog"><span class="ik" aria-hidden="true">←</span><span class="lbl">Katalog</span></a>
+      <div class="baca-judul"><b id="baca-judul">Memuat buku…</b><small id="baca-penulis"></small></div>
+      <div class="baca-aksi">
+        <button class="btn small" id="b-toc" type="button" aria-controls="baca-panel" aria-expanded="false" aria-label="Daftar isi"><span class="ik" aria-hidden="true">☰</span><span class="lbl">Daftar isi</span></button>
+        <button class="btn small" id="b-tanda" type="button" aria-pressed="false" aria-label="Penanda halaman"><span class="ik" aria-hidden="true">☆</span><span class="lbl">Penanda</span></button>
+        <button class="btn small" id="b-catatan" type="button" aria-controls="baca-panel" aria-expanded="false" aria-label="Catatan dan highlight"><span class="ik" aria-hidden="true">✎</span><span class="lbl">Catatan</span></button>
+        <button class="btn small" id="b-tampil" type="button" aria-haspopup="dialog" aria-label="Tampilan baca"><span class="ik" aria-hidden="true">Aa</span></button>
+        <button class="btn small" id="b-layar" type="button" aria-pressed="false" aria-label="Layar penuh">
+          <svg class="i-maks" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12191f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          <svg class="i-min" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#12191f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+          <span class="lbl">Layar penuh</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="baca-badan">
+      <aside class="baca-panel" id="baca-panel" hidden aria-label="Daftar isi, penanda, dan catatan">
+        <div class="baca-tab" role="tablist">
+          <button type="button" role="tab" data-tab="toc" aria-selected="true">Daftar isi</button>
+          <button type="button" role="tab" data-tab="penanda" aria-selected="false">Penanda</button>
+          <button type="button" role="tab" data-tab="catatan" aria-selected="false">Catatan</button>
+          <button type="button" class="tutup" id="b-panel-tutup" aria-label="Tutup panel">✕</button>
+        </div>
+        <div class="baca-tabisi" id="tab-toc" role="tabpanel"></div>
+        <div class="baca-tabisi" id="tab-penanda" role="tabpanel" hidden></div>
+        <div class="baca-tabisi" id="tab-catatan" role="tabpanel" hidden></div>
+      </aside>
+      <div class="baca-tirai" id="b-tirai" hidden></div>
+
+      <section class="baca-kertas" id="baca-kertas" data-tema="terang" aria-label="Isi buku">
+        <button class="baca-nav kiri" id="b-prev" type="button" aria-label="Halaman sebelumnya">‹</button>
+        <div id="viewer" class="baca-viewer" tabindex="0"></div>
+        <button class="baca-nav kanan" id="b-next" type="button" aria-label="Halaman berikutnya">›</button>
+        <div class="baca-status" id="baca-status" role="status">Memuat buku…</div>
+      </section>
+    </div>
+
+    <div class="baca-kaki">
+      <input type="range" id="b-slider" min="0" max="1000" value="0" aria-label="Posisi baca" disabled />
+      <span id="b-persen">0%</span>
+      <span id="b-halaman" class="muted"></span>
+      <span id="b-simpan" class="muted" aria-live="polite"></span>
+    </div>
+
+    <div id="b-popup" class="baca-popup" hidden role="toolbar" aria-label="Tandai teks">
+      <button type="button" class="wr" data-warna="kuning" aria-label="Highlight kuning"></button>
+      <button type="button" class="wr" data-warna="hijau" aria-label="Highlight hijau"></button>
+      <button type="button" class="wr" data-warna="biru" aria-label="Highlight biru"></button>
+      <button type="button" class="wr" data-warna="pink" aria-label="Highlight pink"></button>
+      <button type="button" class="txt" data-aksi="catatan">+ Catatan</button>
+      <button type="button" class="txt" data-aksi="salin">Salin</button>
+    </div>
+
+    <dialog class="bk-dlg" id="b-set" aria-labelledby="b-set-judul">
+      <h2 id="b-set-judul">Tampilan baca</h2>
+      <div class="baca-set">
+        <div><b>Ukuran huruf</b>
+          <div class="baris"><button class="btn small" type="button" data-font="-10" aria-label="Perkecil huruf">A−</button><span id="b-font-nilai">100%</span><button class="btn small" type="button" data-font="10" aria-label="Perbesar huruf">A+</button></div></div>
+        <div><b>Tema</b>
+          <div class="baris" role="group" aria-label="Tema"><button class="chip" type="button" data-tema="terang">Terang</button><button class="chip" type="button" data-tema="sepia">Sepia</button><button class="chip" type="button" data-tema="gelap">Gelap</button></div></div>
+        <div><b>Cara membaca</b>
+          <div class="baris" role="group" aria-label="Cara membaca"><button class="chip" type="button" data-mode="paginated">Per halaman</button><button class="chip" type="button" data-mode="scrolled-doc">Digulir</button></div></div>
+      </div>
+      <div class="bk-dlg-aksi"><button class="btn" type="button" data-tutup>Selesai</button></div>
+    </dialog>
+
+    <dialog class="bk-dlg" id="b-note" aria-labelledby="b-note-judul">
+      <h2 id="b-note-judul">Catatan</h2>
+      <blockquote id="b-note-kutip"></blockquote>
+      <label>Catatanmu<textarea id="b-note-teks" maxlength="2000" rows="4"></textarea></label>
+      <div class="baris wr-pilih" role="group" aria-label="Warna highlight">
+        <button type="button" class="wr" data-warna="kuning" aria-label="Kuning"></button><button type="button" class="wr" data-warna="hijau" aria-label="Hijau"></button>
+        <button type="button" class="wr" data-warna="biru" aria-label="Biru"></button><button type="button" class="wr" data-warna="pink" aria-label="Pink"></button>
+      </div>
+      <p class="form-galat" id="b-note-galat" role="alert"></p>
+      <div class="bk-dlg-aksi">
+        <button class="btn danger" type="button" id="b-note-hapus">Hapus highlight</button>
+        <button class="btn" type="button" data-tutup>Batal</button>
+        <button class="btn pink" type="button" id="b-note-simpan">Simpan</button>
+      </div>
+    </dialog>
+  </div>
+</main>
+<noscript><p style="margin:24px;padding:16px;background:#fff4d6;border:3px solid #12191f;border-radius:16px;font-family:sans-serif">Halaman ini butuh JavaScript untuk menampilkan karya. Silakan aktifkan JavaScript di browser.</p></noscript>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script data-page-script src="assets/vendor/jszip.min.js"></script>
+<script data-page-script src="assets/vendor/epub.min.js"></script>
+<script data-page-script src="baca.js"></script>
+</body>
+</html>

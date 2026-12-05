@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#125a62" />
+  <meta name="description" content="Buku dan zine karya Anggit Putera." />
+  <title>Buku — Freakuensi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="buku">
+<main id="main">
+  <div class="wrap">
+    <div class="ptitle">
+      <span data-icon="buku"></span>
+      <h1 class="die">Buku</h1>
+    </div>
+    <p class="card lede still">Buku, zine, dan naskah yang sedang berjalan. Meski aplikasi ini masih dalam tahap pengembangan, kami tetap berharap pembaca dapat menikmati setiap karya dengan nyaman.</p>
+    <div class="card tools bk-tools still">
+      <label class="search"><span aria-hidden="true">🔍</span><input id="bk-cari" type="search" placeholder="Cari judul, penulis, atau kategori..." aria-label="Cari buku" /></label>
+      <div class="bk-filters">
+        <label class="sortbox">Status
+          <select id="bk-status" aria-label="Saring menurut status">
+            <option value="">Semua</option>
+            <option>Terbit</option>
+            <option>Sedang ditulis</option>
+            <option>Segera</option>
+          </select>
+        </label>
+        <label class="sortbox">Urutkan
+          <select id="bk-urut" aria-label="Urutkan buku">
+            <option value="urutan">Susunan saya</option>
+            <option value="az">Judul A–Z</option>
+            <option value="baru">Tahun terbaru</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="chips bk-kat" id="bk-kat" role="group" aria-label="Saring menurut kategori"></div>
+    <p class="bk-count" id="bk-count" aria-live="polite"></p>
+    <div class="shelf" id="rak"></div>
+    <p class="empty card still" id="bk-empty" hidden>Tidak ada buku yang cocok. Coba kata kunci atau filter lain.</p>
+    <div class="bk-more"><button class="btn" id="bk-more" type="button" hidden></button></div>
+    <dialog class="bk-dlg" id="bk-dlg" aria-labelledby="bk-dlg-judul"><div id="bk-dlg-body"></div></dialog>
+  </div>
+</main>
+<noscript><p style="margin:24px;padding:16px;background:#fff4d6;border:3px solid #12191f;border-radius:16px;font-family:sans-serif">Halaman ini butuh JavaScript untuk menampilkan karya. Silakan aktifkan JavaScript di browser.</p></noscript>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
