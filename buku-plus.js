@@ -46,7 +46,7 @@
     S = { peta: {}, obs: null };
     var saya = S, t = token();
     if (!t) {
-      banner('Masuk dengan Google supaya progres bacamu tersimpan dan ikut ke perangkat lain.', 'akun.html', 'Masuk');
+      banner('Silahkan Masuk atau Daftar Akun, supaya progres bacamu tersimpan.', 'akun.html', 'Masuk');
       return;
     }
     try {
