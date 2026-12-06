@@ -82,9 +82,9 @@
     root.innerHTML =
       '<div class="card ak-masuk still"><h2>Masuk atau daftar akun</h2>' +
       '<ul class="ak-manfaat">' +
-        '<li>📖 Progres, penanda, dan catatan bacaan tersimpan dan ikut ke perangkat lain</li>' +
-        '<li>🏆 Pencapaian: seberapa sering kamu membaca dan berapa buku yang sudah tamat</li>' +
-        '<li>📦 Lacak pesanan dan status pembayaran di Store</li></ul>' +
+        '<li> Progres, penanda, dan catatan bacaan tersimpan dan ikut ke perangkat lain</li>' +
+        '<li> Pencapaian: seberapa sering kamu membaca dan berapa buku yang sudah tamat</li>' +
+        '<li> Lacak pesanan dan status pembayaran di Store</li></ul>' +
       '<div class="chips ak-tab" role="tablist" aria-label="Pilih cara masuk">' +
         '<button class="chip" type="button" role="tab" data-tab="google" aria-pressed="true">Masuk dengan Google</button>' +
         '<button class="chip" type="button" role="tab" data-tab="sandi">Masuk dengan sandi</button>' +
