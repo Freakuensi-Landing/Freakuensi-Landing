@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freakuensi.vercel.app/sitemap.xml
