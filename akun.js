@@ -82,8 +82,7 @@
     root.innerHTML =
       '<div class="card ak-masuk still"><h2>Masuk atau daftar akun</h2>' +
       '<ul class="ak-manfaat">' +
-        '<li> Progres, penanda, dan catatan bacaan tersimpan dan ikut ke perangkat lain</li>' +
-        '<li> Pencapaian: seberapa sering kamu membaca dan berapa buku yang sudah tamat</li>' +
+        '<li> Masuk agar Progres, penanda, dan catatan bacaan tersimpan</li>' +
         '<li> Lacak pesanan dan status pembayaran di Store</li></ul>' +
       '<div class="chips ak-tab" role="tablist" aria-label="Pilih cara masuk">' +
         '<button class="chip" type="button" role="tab" data-tab="google" aria-pressed="true">Masuk dengan Google</button>' +
@@ -139,7 +138,7 @@
     try {
       var cfg = await api('GET', '/api/akun/config');
       if (!saya || !saya.diPasang) return;
-      if (!cfg.aktif) { btn.textContent = 'Login Google belum diaktifkan. Coba lagi nanti.'; return; }
+      if (!cfg.aktif) { btn.textContent = 'Login Google belum diaktifkan. Silahkan login menggunakan kata sandi, atau daftar akun baru.'; return; }
       var g = await muatGsi();
       if (!saya.diPasang) return;
       g.accounts.id.initialize({ client_id: cfg.googleClientId, callback: saatMasuk, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true });
