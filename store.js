@@ -181,6 +181,15 @@
 
   function bukaCheckout(p, v, qty) {
     var dlg = $('#st-dlg'), body = $('#st-dlg-body');
+    var token = localStorage.getItem('freakuensi:akun:token');
+    if (!token) {
+      body.innerHTML =
+        '<div class="card ak-kartu still"><h3>Masuk dulu untuk belanja</h3>' +
+        '<p>Pembelian di Store hanya bisa dilakukan setelah login. Silakan masuk atau daftar akun terlebih dahulu.</p>' +
+        '<a class="btn pink" href="akun.html">Masuk atau Daftar Akun</a></div>';
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
     var subtotal = v.harga * qty;
     var biayaLayanan = S.cfg.biayaLayanan;
     var opsiOngkir = [], pilihan = null, timerPos = null, sedangBayar = false;
