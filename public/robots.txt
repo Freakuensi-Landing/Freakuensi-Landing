@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /akun.html
+Disallow: /baca.html
+Disallow: /terimakasih.html
 
 Sitemap: https://freakuensi.vercel.app/sitemap.xml

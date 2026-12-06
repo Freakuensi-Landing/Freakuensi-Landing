@@ -4,9 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#125a62" />
+  <meta name="robots" content="noindex, follow" />
   <meta name="description" content="Baca buku langsung di Freakuensi." />
   <title>Baca — Freakuensi</title>
   <link rel="stylesheet" href="style.css" />
+  <meta property="og:title" content="Baca — Freakuensi" />
+  <meta property="og:description" content="Baca buku digital Freakuensi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freakuensi.vercel.app/baca.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Baca — Freakuensi" />
+  <meta name="twitter:description" content="Baca buku digital Freakuensi." />
+  <link rel="canonical" href="https://freakuensi.vercel.app/baca.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://freakuensi-backend.vercel.app" />
+  <link rel="dns-prefetch" href="https://freakuensi-backend.vercel.app" />
 </head>
 <body data-page="baca">
 <main id="main">
@@ -72,6 +85,10 @@
           <div class="baris"><button class="btn small" type="button" data-font="-10" aria-label="Perkecil huruf">A−</button><span id="b-font-nilai">100%</span><button class="btn small" type="button" data-font="10" aria-label="Perbesar huruf">A+</button></div></div>
         <div><b>Tema</b>
           <div class="baris" role="group" aria-label="Tema"><button class="chip" type="button" data-tema="terang">Terang</button><button class="chip" type="button" data-tema="sepia">Sepia</button><button class="chip" type="button" data-tema="gelap">Gelap</button></div></div>
+        <div><b>Jenis huruf</b>
+          <div class="baris" role="group" aria-label="Jenis huruf"><button class="chip" type="button" data-huruf="buku">Bawaan buku</button><button class="chip" type="button" data-huruf="serif">Serif</button><button class="chip" type="button" data-huruf="sans">Sans</button></div></div>
+        <div><b>Jarak baris</b>
+          <div class="baris" role="group" aria-label="Jarak baris"><button class="chip" type="button" data-jarak="0">Bawaan</button><button class="chip" type="button" data-jarak="1.5">Rapat</button><button class="chip" type="button" data-jarak="1.8">Nyaman</button><button class="chip" type="button" data-jarak="2.1">Lega</button></div></div>
         <div><b>Cara membaca</b>
           <div class="baris" role="group" aria-label="Cara membaca"><button class="chip" type="button" data-mode="paginated">Per halaman</button><button class="chip" type="button" data-mode="scrolled-doc">Digulir</button></div></div>
       </div>

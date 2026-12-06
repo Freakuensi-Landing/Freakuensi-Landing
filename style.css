@@ -126,7 +126,7 @@ h2.sticker-h{
 
 /* ---------- Judul "stiker die-cut" ---------- */
 .die{
-  font:400 var(--fs,clamp(72px,13vw,168px))/.92 var(--display);
+  font:400 var(--fs,clamp(56px,10vw,120px))/.92 var(--display);
   letter-spacing:.01em;
   filter:drop-shadow(.045em .06em 0 var(--ink));
 }
@@ -805,3 +805,65 @@ body.has-dock.baca-penuh .baca-kaki{padding-left:104px}
 .dock[data-mini="true"] .dock-ctrl{width:auto;margin-left:0}
 
 .art-section{margin:6px auto 34px}
+
+/* ---------- Statistik pengunjung (beranda) ---------- */
+.stat-wrap{margin-top:36px;margin-bottom:12px}
+.stat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 34px;text-align:center;padding:16px 22px}
+.stat-item{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.stat-item b{font:400 34px/1.1 var(--display)}
+.stat-item span{font-weight:700;font-size:15px}
+.stat small{flex-basis:100%;font-size:13px;opacity:.75}
+.stat-dot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:#2fbf71;border:2px solid var(--ink);animation:stat-denyut 1.8s ease-in-out infinite}
+@keyframes stat-denyut{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.stat-dot{animation:none}}
+
+/* ---------- Akun ---------- */
+.ak-masuk{max-width:640px}
+.ak-masuk h2{margin-bottom:10px}
+.ak-manfaat{margin:0 0 16px;padding-left:0;list-style:none;display:grid;gap:8px}
+.ak-gbtn{min-height:44px;margin:14px 0 8px}
+.ak-kecil{font-size:14px;opacity:.8;margin-top:8px}
+.ak-profil{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ak-foto{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;background:var(--sun)}
+.ak-inisial{display:grid;place-items:center;font:400 28px/1 var(--display)}
+.ak-id{flex:1;min-width:160px}
+.ak-id h2{font-size:22px;line-height:1.2}
+.ak-id p{overflow-wrap:anywhere;opacity:.8;font-size:15px}
+.ak-tab{margin:18px 0 6px}
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.ak-tile{background:var(--cream);border:3px solid var(--ink);border-radius:var(--w2);box-shadow:4px 5px 0 var(--ink);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.ak-tile:nth-child(2){background:var(--sun-lite)}.ak-tile:nth-child(3){background:var(--pink-lite)}.ak-tile:nth-child(4){background:var(--sky-lite)}
+.ak-tile b{font:400 34px/1.1 var(--display)}
+.ak-tile span{font-weight:700}
+.ak-tile small{font-size:13px;opacity:.75}
+.ak-kartu{margin-top:16px}
+.ak-kartu h3{margin-bottom:10px}
+.ak-bar{display:flex;align-items:flex-end;gap:3px;height:96px}
+.ak-bar i{flex:1;height:var(--h);min-height:4px;background:rgba(18,25,31,.15);border-radius:4px 4px 2px 2px}
+.ak-bar i.ada{background:var(--pink);border:2px solid var(--ink)}
+.ak-lencana{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ak-lencana li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px dashed rgba(18,25,31,.35);border-radius:16px;opacity:.7}
+.ak-lencana li.raih{opacity:1;border:3px solid var(--ink);background:var(--mint-lite)}
+.ak-lencana .ik{font-size:26px;line-height:1}
+.ak-lencana small{display:block;font-size:13px}
+.ak-lencana progress,.ak-buku progress,.bk-prog progress{width:100%;height:10px;margin-top:6px;accent-color:var(--pink)}
+.ak-buku{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ak-buku li{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ak-bk-info{flex:1;min-width:0}
+.ak-bk-info small{display:block;font-size:13px;opacity:.8}
+.ak-pesanan{display:grid;gap:16px}
+.ak-lini{list-style:none;margin:10px 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.ak-lini li{font:700 13px/1 var(--body);padding:6px 10px;border:2px solid var(--ink);border-radius:999px;opacity:.45}
+.ak-lini li.lalu{opacity:1;background:var(--mint)}
+.ak-lini li.kini{opacity:1;background:var(--sun)}
+.ak-batal{font-weight:700;margin:8px 0}
+.ak-item{list-style:none;margin:8px 0;padding:0}
+.ak-item li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed rgba(18,25,31,.25)}
+.ak-item li.total{border-bottom:0;font-weight:700}
+.ak-klaim summary{cursor:pointer;font-weight:700}
+.ak-klaim form,#ak-hapus{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
+.ak-klaim input,#ak-hapus input{flex:1;min-width:200px;padding:10px 12px;font:inherit;border:3px solid var(--ink);border-radius:14px;background:#fff}
+
+/* ---------- Buku: progres di katalog ---------- */
+.bk-prog small{display:block;font-size:12px;opacity:.8}
+.bk-lanjut{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}

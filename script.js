@@ -11,8 +11,8 @@
     ['artwork', 'Art Work'],
     ['store', 'Store'],
     ['Narasi', 'Narasi'],
-    ['project', 'Project'],
-    ['partnership', 'Partnership']
+    ['partnership', 'Partnership'],
+    ['akun', 'Akun']
   ];
 
   /* ---------- util ---------- */
@@ -99,6 +99,13 @@
       '<circle cx="27.5" cy="31.5" r="1.8" fill="#12191f" stroke="none"/><circle cx="36.5" cy="31.5" r="1.8" fill="#12191f" stroke="none"/>' +
       '<circle cx="63.5" cy="37.5" r="1.8" fill="#12191f" stroke="none"/><circle cx="72.5" cy="37.5" r="1.8" fill="#12191f" stroke="none"/>' +
       '<path d="M27 37 q5 5 10 0 M63 43 q5 5 10 0" fill="none" stroke-width="3"/></g></svg>',
+    akun:
+      '<svg viewBox="0 0 100 100" aria-hidden="true"><g ' + S + '>' +
+      '<path d="M14 94 Q14 58 50 58 Q86 58 86 94Z" fill="#6cc9ea"/>' +
+      '<circle cx="50" cy="32" r="20" fill="#ffc83d"/>' +
+      '<circle cx="43" cy="30" r="2.4" fill="#12191f" stroke="none"/><circle cx="57" cy="30" r="2.4" fill="#12191f" stroke="none"/>' +
+      '<path d="M42 40 q8 8 16 0" fill="none" stroke-width="3"/>' +
+      '<path d="M78 12 l2.5 6 6 .8 -4.5 4.2 1.2 6 -5.2 -3 -5.2 3 1.2 -6 -4.5 -4.2 6 -.8z" fill="#ee5a9c"/></g></svg>',
     artwork:
       '<svg viewBox="0 0 100 100" aria-hidden="true"><g ' + S + '>' +
       '<rect x="10" y="16" width="80" height="66" rx="8" fill="#fff4d6"/>' +
@@ -201,7 +208,8 @@
     };
     if (D.toko && D.toko.jumlah) desc.store = 'Merch, kopi, kaset, dan vinyl yang bisa kamu bawa pulang.';
     var host = $('#rooms');
-    PAGES.forEach(function (p) {
+    var HOME_PAGES = [];
+    HOME_PAGES.forEach(function (p) {
       var a = html(
         '<a class="card room pop" href="' + (fileHalaman(p[0]) || (p[0] + '.html')) + '">' +
           ICONS[p[0]] +
@@ -212,7 +220,6 @@
       );
       host.appendChild(a);
     });
-    renderStripArt();
     renderDaftarLagu();
   }
 
@@ -846,7 +853,8 @@
   };
   var HALAMAN = {
     'index.html': 'home', 'Narasi.html': 'Narasi', 'buku.html': 'buku', 'Track.html': 'musik', 'artwork.html': 'artwork',
-    'store.html': 'store', 'project.html': 'project', 'partnership.html': 'partnership', 'baca.html': 'baca'
+    'store.html': 'store', 'project.html': 'project', 'partnership.html': 'partnership', 'baca.html': 'baca',
+    'akun.html': 'akun'
   };
   function kunciDariUrl(u) {
     var f = u.pathname.split('/').pop() || 'index.html';
@@ -874,6 +882,7 @@
 
   // (re)pasang isi halaman setelah DOM #main berubah (SPA) atau pertama kali load
   function pasangHalaman(pk) {
+    var ssr = $('#ssr-content'); if (ssr) ssr.remove(); // salinan teks untuk crawler/tanpa-JS; UI sebenarnya dirender di sini
     page = pk;
     document.body.dataset.page = pk;
     updateNav(pk);
@@ -987,6 +996,7 @@
 
   /* ---------- mulai ---------- */
   buildChrome();
+  muatSkrip(['stats.js']).catch(function () { /* statistik opsional: situs tetap jalan tanpanya */ });
   history.replaceState({ page: page }, '', location.pathname + location.search + location.hash);
   pasangHalaman(page);
   window.FreakuensiBooted = true;

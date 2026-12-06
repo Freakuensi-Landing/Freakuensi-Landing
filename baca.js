@@ -34,6 +34,13 @@
     gelap: tema('#1a2228', '#e9e4d6', '#ffc83d')
   };
 
+  // Pilihan huruf: 'buku' = ikuti gaya bawaan EPUB. Yang lain memaksa keluarga huruf untuk kenyamanan membaca.
+  var HURUF = {
+    buku: '',
+    serif: 'Georgia, "Times New Roman", serif',
+    sans: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'
+  };
+
   var S = null; // keadaan pembaca yang sedang aktif (null = belum/tidak dipasang)
 
   /* ---------- penyimpanan lokal ---------- */
@@ -45,11 +52,14 @@
     return null;
   }
   function tampilanTersimpan() {
-    var d = { font: 110, tema: 'terang', mode: 'paginated' };
+    var d = { font: 110, tema: 'terang', mode: 'paginated', huruf: 'buku', jarak: 0 };
     try { Object.assign(d, JSON.parse(ls(KUNCI_SET) || '{}')); } catch (e) { /* pakai bawaan */ }
     d.font = Math.min(220, Math.max(70, Number(d.font) || 110));
     if (!TEMA[d.tema]) d.tema = 'terang';
     if (d.mode !== 'scrolled-doc') d.mode = 'paginated';
+    if (!HURUF[d.huruf]) d.huruf = 'buku';
+    if ([0, 1.5, 1.8, 2.1].indexOf(Number(d.jarak)) < 0) d.jarak = 0;
+    d.jarak = Number(d.jarak);
     return d;
   }
 
@@ -141,6 +151,7 @@ async function mount() {
       Object.keys(TEMA).forEach(function (n) { rendition.themes.register(n, TEMA[n]); });
       rendition.themes.select(S.tampilan.tema);
       rendition.themes.fontSize(S.tampilan.font + '%');
+      aturTipografi();
 
       await janjiState;
       if (!saya.diPasang) return;
@@ -212,6 +223,13 @@ async function mount() {
         var no = S.book.locations.locationFromCfi(S.cfi);
         $('#b-halaman').textContent = typeof no === 'number' && no >= 0 ? 'hal. ' + (no + 1) + ' / ' + total : '';
       } catch (e) { $('#b-halaman').textContent = ''; }
+    }
+    // perkiraan sisa waktu baca (±200 kata/menit, dari jumlah kata buku)
+    var m = S.meta && S.meta.estimasiMenitBaca;
+    if (m) {
+      var sisa = Math.max(0, Math.round(m * (1 - S.persen / 100)));
+      var h = $('#b-halaman');
+      h.textContent = (h.textContent ? h.textContent.replace(/ · .*$/, '') + ' · ' : '') + (S.persen >= 99 ? 'tamat 🎉' : '±' + (sisa >= 60 ? Math.floor(sisa / 60) + ' jam ' + (sisa % 60) + ' mnt' : Math.max(1, sisa) + ' mnt') + ' lagi');
     }
     segarkanTombolPenanda();
   }
@@ -324,6 +342,9 @@ async function mount() {
       if (f) ubahTampilan({ font: Math.min(220, Math.max(70, S.tampilan.font + Number(f.dataset.font))) });
       if (t) ubahTampilan({ tema: t.dataset.tema });
       if (m) ubahTampilan({ mode: m.dataset.mode });
+      var hf = e.target.closest('[data-huruf]'), jr = e.target.closest('[data-jarak]');
+      if (hf) ubahTampilan({ huruf: hf.dataset.huruf });
+      if (jr) ubahTampilan({ jarak: Number(jr.dataset.jarak) });
     });
 
     // popup pilihan teks & dialog catatan
@@ -382,6 +403,14 @@ async function mount() {
     $('#b-font-nilai').textContent = S.tampilan.font + '%';
     [].forEach.call($('#b-set').querySelectorAll('[data-tema]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.tema === S.tampilan.tema)); });
     [].forEach.call($('#b-set').querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S.tampilan.mode)); });
+    [].forEach.call($('#b-set').querySelectorAll('[data-huruf]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.huruf === S.tampilan.huruf)); });
+    [].forEach.call($('#b-set').querySelectorAll('[data-jarak]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.jarak) === S.tampilan.jarak)); });
+  }
+  function aturTipografi() {
+    try {
+      S.rendition.themes.override('font-family', HURUF[S.tampilan.huruf] || '', true);
+      S.rendition.themes.override('line-height', S.tampilan.jarak ? String(S.tampilan.jarak) : '', true);
+    } catch (e) { console.warn('[baca] tipografi', e); }
   }
   function ubahTampilan(o) {
     var lama = S.tampilan;
@@ -390,6 +419,7 @@ async function mount() {
     $('#baca-kertas').dataset.tema = S.tampilan.tema;
     if (o.tema) S.rendition.themes.select(o.tema);
     if (o.font) S.rendition.themes.fontSize(S.tampilan.font + '%');
+    if (o.huruf !== undefined || o.jarak !== undefined) aturTipografi();
     if (o.mode && o.mode !== lama.mode) { S.rendition.flow(o.mode); if (S.cfi) S.rendition.display(S.cfi); }
     segarkanTampilan();
   }

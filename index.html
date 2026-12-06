@@ -4,18 +4,37 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#125a62" />
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="description" content="Freakuensi: ruang karya Freakuensi. Narasi, buku, Track, project, dan partnership." />
-  <title>Freakuensi — Anggit Putera</title>
+  <meta name="description" content="Freakuensi adalah kolektif dan media penyalur ekspresi: baca buku dan narasi, dengarkan track, lihat art work, dan belanja karya fisik di Store Freakuensi." />
+  <link rel="canonical" href="https://freakuensi.vercel.app/" />
+  <title>Freakuensi — Kolektif &amp; Media Penyalur Ekspresi</title>
+  <meta property="og:site_name" content="Freakuensi" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Freakuensi — Kolektif &amp; Media Penyalur Ekspresi" />
+  <meta property="og:description" content="Baca buku dan narasi, dengarkan track, lihat art work, dan belanja karya fisik di Freakuensi." />
+  <meta property="og:url" content="https://freakuensi.vercel.app/" />
+  <meta property="og:image" content="https://freakuensi.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Freakuensi — Kolektif &amp; Media Penyalur Ekspresi" />
+  <meta name="twitter:description" content="Baca buku dan narasi, dengarkan track, lihat art work, dan belanja karya fisik di Freakuensi." />
+  <meta name="twitter:image" content="https://freakuensi.vercel.app/og-image.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freakuensi.vercel.app/#website","url":"https://freakuensi.vercel.app/","name":"Freakuensi","inLanguage":"id-ID","description":"Kolektif dan media penyalur ekspresi."},{"@type":"Organization","@id":"https://freakuensi.vercel.app/#org","name":"Freakuensi","url":"https://freakuensi.vercel.app/","logo":"https://freakuensi.vercel.app/apple-touch-icon.png","sameAs":["https://soundcloud.com/anggitputera"]}]}</script>
+  <link rel="preload" href="assets/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://freakuensi-backend.vercel.app" />
+  <link rel="dns-prefetch" href="https://freakuensi-backend.vercel.app" />
 </head>
 <body data-page="home">
 <main id="main">
   <section class="hero wrap">
     <div class="hero-text">
-      <span class="hello">Wussup</span>
-      <h1 class="die">FreaK<br></h1>
+      <span class="hello">creative media</span>
+      <h1 class="die">Freakuensi<br></h1>
       <p class="card intro still">Kolektif. Media penyalur ekspresi.</p>
     </div>
     <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Colek maskot Freakuensi">
@@ -40,9 +59,12 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 class="sticker-h">kolektif</h2>
-    <div class="rooms" id="rooms"></div>
+  <section class="wrap about-wrap">
+    <div class="card about">
+      <h2>"Aku selalu membayangkan bahwa surga adalah sejenis perpustakaan"</h2>
+      <p>~Jorge Luis Borges(1955)</p>
+      <a class="btn" href="buku.html">Mulai Baca</a>
+    </div>
   </section>
 
   <section class="wrap art-section" id="art-section" hidden>
@@ -50,13 +72,14 @@
     <div class="art-strip" id="art-strip"></div>
   </section>
 
-  <section class="wrap about-wrap">
-    <div class="card about">
-      <h2>setiap yang bernyawa akan merasakan mati, patah hati, dan ditipu politisi.</h2>
-      <p>~freakuensi</p>
-      <a class="btn" href="https://soundcloud.com/anggitputera" target="_blank" rel="noreferrer">SoundCloud ↗</a>
+  <section class="wrap stat-wrap" id="stat-wrap" aria-label="Statistik pengunjung" hidden>
+    <div class="card stat still">
+      <div class="stat-item"><b data-stat="total">0</b><span>pengunjung</span></div>
+      <div class="stat-item"><b data-stat="online">0</b><span><i class="stat-dot" aria-hidden="true"></i>sedang online</span></div>
+      <small data-stat="sejak"></small>
     </div>
   </section>
+
 </main>
 <noscript>
   <main style="margin:24px;padding:16px;font-family:sans-serif">
@@ -68,5 +91,6 @@
 </noscript>
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script data-page-script src="stats.js"></script>
 </body>
 </html>

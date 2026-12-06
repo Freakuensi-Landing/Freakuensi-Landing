@@ -24,7 +24,11 @@
   async function api(metode, path, body) {
     var res = await fetch(App.apiBase() + path, {
       method: metode,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
+      headers: (function () {
+        var h = body ? { 'Content-Type': 'application/json' } : {};
+        try { var t = path.indexOf('/checkout') > -1 && localStorage.getItem('freakuensi:akun:token'); if (t) h.Authorization = 'Bearer ' + t; } catch (e) { /* diblokir */ }
+        return h; // bila login, pesanan otomatis terhubung ke akun
+      })(),
       body: body ? JSON.stringify(body) : undefined
     });
     var j = await res.json().catch(function () { return null; });
