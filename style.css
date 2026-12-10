@@ -629,11 +629,8 @@ body.baca-penuh{overflow:hidden}
 body.baca-penuh .bar,body.baca-penuh .foot,body.baca-penuh .skip{display:none}
 body.baca-penuh #main{position:fixed;inset:0;z-index:40;margin:0;padding:0}
 /* pemutar Track di pembaca: mengecil dan duduk sejajar bilah posisi di kiri bawah, tidak menutupi teks */
-body.baca-penuh .dock{left:8px;bottom:calc(5px + env(safe-area-inset-bottom,0px));rotate:0deg;padding:4px 8px;gap:6px;box-shadow:2px 3px 0 var(--ink)}
-body.baca-penuh .dock[data-mini="true"] .dock-vinyl{display:none}
-body.baca-penuh .dock[data-mini="true"] .dock-btn{width:36px;height:36px}
-body.baca-penuh .dock[data-mini="true"] .dock-mini{width:32px;height:32px}
-body.has-dock.baca-penuh .baca-kaki{padding-left:104px}
+body.baca-penuh .dock{display:none}
+body.has-dock.baca-penuh .baca-kaki{padding-left:0}
 .baca-wrap{
   display:flex;flex-direction:column;width:100%;max-width:none;margin:0;
   height:100vh;height:100dvh;
