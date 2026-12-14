@@ -36,6 +36,7 @@
   }
 
   var cache = bacaCache();
+  var cacheAwal = cache ? JSON.stringify(cache) : null;
   window.KARYA = cache || { profil: {}, Narasi: [], buku: [], musik: [], project: [], partnership: [], kolaborasi: [] };
   window.KARYA_SOURCE = cache ? 'cache' : 'kosong';
 
@@ -55,11 +56,13 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     })
-    .then(function (d) {
-      if (!valid(d)) throw new Error('Format data dari backend tidak dikenali');
-      simpanCache(d);
-      return d;
-    })
+     .then(function (d) {
+       if (!valid(d)) throw new Error('Format data dari backend tidak dikenali');
+       simpanCache(d);
+       // Cache lama dipakai untuk first paint; kalau data baru berbeda, muat ulang agar konten terbaru tampil.
+       if (cacheAwal && JSON.stringify(d) !== cacheAwal) { window.location.reload(); }
+       return d;
+     })
     .then(function (d) { if (timeoutKeras) clearTimeout(timeoutKeras); return d; }, function (err) {
       if (timeoutKeras) clearTimeout(timeoutKeras);
       console.warn('[Freakuensi] Backend tidak terjangkau.', err && err.message);
