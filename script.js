@@ -994,6 +994,30 @@
   };
   window.FreakuensiPages = window.FreakuensiPages || {};
 
+  /* ---------- auto logout pembaca idle 3 jam ---------- */
+  (function () {
+    var IDLE_MS = 3 * 60 * 60 * 1000;
+    var timer = null;
+    function logoutIdle() {
+      try {
+        var t = localStorage.getItem('freakuensi:akun:token');
+        if (!t) return;
+        localStorage.removeItem('freakuensi:akun:token');
+        if (localStorage.getItem('freakuensi:pembaca') === t) localStorage.removeItem('freakuensi:pembaca');
+      } catch (e) { /* diblokir */ }
+      location.reload();
+    }
+    function reset() {
+      if (timer) clearTimeout(timer);
+      try { if (localStorage.getItem('freakuensi:akun:token')) timer = setTimeout(logoutIdle, IDLE_MS); }
+      catch (e) { /* diblokir */ }
+    }
+    ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function (ev) {
+      document.addEventListener(ev, reset, { passive: true });
+    });
+    reset();
+  })();
+
   /* ---------- mulai ---------- */
   buildChrome();
   muatSkrip(['stats.js']).catch(function () { /* statistik opsional: situs tetap jalan tanpanya */ });
